@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1060" width="1640" height="1060" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect width="1640" height="1060" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1640" height="68" fill="#0f172a"/>
+  <text x="28" y="34" font-size="25" font-weight="700" fill="#ffffff">University Campus Network Topology</text>
+  <text x="30" y="56" font-size="14" fill="#94a3b8">Hierarchical VLAN, DHCP &amp; Extended ACL Architecture  |  Author: AnilMarneni</text>
+
+  <!-- Core Policy Summary Box -->
+  <rect x="35" y="84" width="460" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="50" y="106" font-size="12.5" font-weight="700" fill="#0f172a">Core Services &amp; ACL Policy Summary</text>
+  <text x="50" y="126" font-size="11.5" fill="#475569">• Router-on-a-Stick + DHCP Server on Campus-Core-R1</text>
+  <text x="50" y="144" font-size="11.5" fill="#475569">• Mgmt VLAN 99: 10.20.99.0/24 (R1 .1, DSW0 .2, ASWs .11-.16)</text>
+  <text x="50" y="162" font-size="11.5" fill="#475569">• Guest Wi-Fi: LMS/DNS only; Internal campus blocked</text>
+  <text x="50" y="180" font-size="11.5" fill="#475569">• Labs/Library/Faculty: Admin-DB (10.20.50.12) &amp; Mgmt blocked</text>
+
+  <!-- Legend Box -->
+  <rect x="1160" y="84" width="445" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="1175" y="106" font-size="12.5" font-weight="700" fill="#0f172a">Legend &amp; Architecture Notes</text>
+  <line x1="1180" y1="126" x2="1225" y2="126" stroke="#0f172a" stroke-width="3"/>
+  <text x="1235" y="130" font-size="11.5" fill="#475569">802.1Q Trunk (Native VLAN 99)</text>
+  <line x1="1180" y1="149" x2="1225" y2="149" stroke="#64748b" stroke-width="1.8"/>
+  <text x="1235" y="153" font-size="11.5" fill="#475569">Access Port (PortFast + BPDU Guard)</text>
+  <line x1="1180" y1="172" x2="1225" y2="172" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="1235" y="176" font-size="11.5" fill="#475569">Wireless 802.11n/ac Link</text>
+
+  <!-- Core Router -->
+  <ellipse cx="820" cy="124" rx="28" ry="18" fill="#0e7490" stroke="#083344" stroke-width="2"/>
+  <line x1="806" y1="117" x2="834" y2="131" stroke="#ffffff" stroke-width="2.2"/>
+  <line x1="806" y1="131" x2="834" y2="117" stroke="#ffffff" stroke-width="2.2"/>
+  <text x="820" y="158" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Campus-Core-R1 (Cisco 2911)</text>
+  <text x="820" y="174" font-size="11.5" fill="#475569" text-anchor="middle">Gi0/0: 802.1Q Subinterfaces (.10-.60, .99)</text>
+
+  <!-- Router to Distribution Trunk -->
+  <line x1="820" y1="182" x2="820" y2="234" stroke="#0f172a" stroke-width="3"/>
+  <text x="830" y="212" font-size="11.5" fill="#0f172a">Gi0/0 &lt;-&gt; Gi0/1 (Trunk)</text>
+
+  <!-- Distribution Switch -->
+  <rect x="788" y="236" width="64" height="28" rx="5" fill="#1e40af" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="802" y1="245" x2="838" y2="245" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="802" y1="255" x2="838" y2="255" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="820" y="282" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Campus-Dist-SW0 (Cisco 2960-24TT)</text>
+  <text x="820" y="298" font-size="11.5" fill="#475569" text-anchor="middle">Mgmt SVI VLAN 99: 10.20.99.2/24</text>
+
+  <!-- Trunk Bus -->
+  <line x1="820" y1="306" x2="820" y2="332" stroke="#0f172a" stroke-width="3"/>
+  <line x1="16" y1="332" x2="1380" y2="332" stroke="#0f172a" stroke-width="3"/>
+
+  <!-- Row 1 Trunk Drops -->
+  <line x1="266" y1="332" x2="266" y2="435" stroke="#0f172a" stroke-width="3"/>
+  <text x="272" y="355" font-size="11.5" fill="#0f172a">DSW0 Fa0/1 -&gt; Gi0/1</text>
+
+  <line x1="820" y1="332" x2="820" y2="435" stroke="#0f172a" stroke-width="3"/>
+  <text x="826" y="355" font-size="11.5" fill="#0f172a">DSW0 Fa0/2 -&gt; Gi0/1</text>
+
+  <line x1="1380" y1="332" x2="1380" y2="435" stroke="#0f172a" stroke-width="3"/>
+  <text x="1386" y="355" font-size="11.5" fill="#0f172a">DSW0 Fa0/5 -&gt; Gi0/1</text>
+
+  <!-- Row 2 Trunk Drops (via open corridors x=16, 540, 1100) -->
+  <polyline points="16,332 16,700 266,700 266,795" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <text x="272" y="718" font-size="11.5" fill="#0f172a">DSW0 Fa0/3 -&gt; Gi0/1</text>
+
+  <polyline points="540,332 540,700 820,700 820,795" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <text x="826" y="718" font-size="11.5" fill="#0f172a">DSW0 Fa0/4 -&gt; Gi0/1</text>
+
+  <polyline points="1100,332 1100,700 1380,700 1380,795" fill="none" stroke="#0f172a" stroke-width="3"/>
+  <text x="1386" y="718" font-size="11.5" fill="#0f172a">DSW0 Fa0/6 -&gt; Gi0/1</text>
+
+  <!-- ZONE 1: Administration (VLAN 10) -->
+  <rect x="36" y="375" width="460" height="290" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="50" y="399" font-size="15.5" font-weight="700" fill="#0f172a">Administration  (VLAN 10)</text>
+  <text x="50" y="418" font-size="11.5" fill="#475569">10.20.10.0/24  |  GW: 10.20.10.1</text>
+  <rect x="354" y="385" width="130" height="22" rx="6" fill="#d97706"/>
+  <text x="419" y="400" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">ACL: Full Internal</text>
+  <rect x="234" y="435" width="64" height="28" rx="5" fill="#d97706" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="248" y1="444" x2="284" y2="444" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="248" y1="454" x2="284" y2="454" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="266" y="479" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">ASW-Admin (Mgmt: 10.20.99.11)</text>
+  <line x1="266" y1="485" x2="118" y2="560" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="266" y1="485" x2="266" y2="560" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="266" y1="485" x2="414" y2="560" stroke="#64748b" stroke-width="1.6"/>
+
+  <rect x="101" y="564" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="118" y1="586" x2="118" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <line x1="108" y1="591" x2="128" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <text x="118" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Admin-PC1</text>
+  <text x="118" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.10.11 (DHCP)</text>
+
+  <rect x="249" y="564" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="266" y1="586" x2="266" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <line x1="256" y1="591" x2="276" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <text x="266" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Admin-PC2</text>
+  <text x="266" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.10.12 (DHCP)</text>
+
+  <rect x="398" y="570" width="32" height="20" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <rect x="404" y="563" width="20" height="7" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="414" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Admin-Printer</text>
+  <text x="414" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.10.50</text>
+
+  <!-- ZONE 2: Faculty (VLAN 20) -->
+  <rect x="590" y="375" width="460" height="290" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="604" y="399" font-size="15.5" font-weight="700" fill="#0f172a">Faculty  (VLAN 20)</text>
+  <text x="604" y="418" font-size="11.5" fill="#475569">10.20.20.0/24  |  GW: 10.20.20.1</text>
+  <rect x="908" y="385" width="130" height="22" rx="6" fill="#0284c7"/>
+  <text x="973" y="400" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">ACL-FACULTY-IN</text>
+  <rect x="788" y="435" width="64" height="28" rx="5" fill="#0284c7" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="802" y1="444" x2="838" y2="444" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="802" y1="454" x2="838" y2="454" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="820" y="479" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">ASW-Faculty (Mgmt: 10.20.99.12)</text>
+  <line x1="820" y1="485" x2="672" y2="560" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="820" y1="485" x2="820" y2="560" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="820" y1="485" x2="968" y2="560" stroke="#64748b" stroke-width="1.6"/>
+
+  <rect x="655" y="564" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="672" y1="586" x2="672" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <line x1="662" y1="591" x2="682" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <text x="672" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Faculty-Laptop1</text>
+  <text x="672" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.20.11 (DHCP)</text>
+
+  <rect x="803" y="564" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="820" y1="586" x2="820" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <line x1="810" y1="591" x2="830" y2="591" stroke="#334155" stroke-width="1.6"/>
+  <text x="820" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Faculty-Laptop2</text>
+  <text x="820" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.20.12 (DHCP)</text>
+
+  <rect x="952" y="570" width="32" height="20" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <rect x="958" y="563" width="20" height="7" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="968" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Faculty-Printer</text>
+  <text x="968" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.20.50</text>
+
+  <!-- ZONE 3: Campus Data Center (VLAN 50) -->
+  <rect x="1150" y="375" width="460" height="290" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="1164" y="399" font-size="15.5" font-weight="700" fill="#0f172a">Campus Data Center  (VLAN 50)</text>
+  <text x="1164" y="418" font-size="11.5" fill="#475569">10.20.50.0/24  |  GW: 10.20.50.1</text>
+  <rect x="1468" y="385" width="130" height="22" rx="6" fill="#7e22ce"/>
+  <text x="1533" y="400" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Protected Zone</text>
+  <rect x="1348" y="435" width="64" height="28" rx="5" fill="#7e22ce" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1362" y1="444" x2="1398" y2="444" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="1362" y1="454" x2="1398" y2="454" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1380" y="479" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">ASW-Servers (Mgmt: 10.20.99.15)</text>
+  <line x1="1380" y1="485" x2="1232" y2="560" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="1380" y1="485" x2="1380" y2="560" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="1380" y1="485" x2="1528" y2="560" stroke="#64748b" stroke-width="1.6"/>
+
+  <rect x="1218" y="562" width="28" height="34" fill="#1e293b" stroke="#334155" stroke-width="1.6"/>
+  <circle cx="1226" cy="570" r="2.5" fill="#22c55e"/>
+  <circle cx="1226" cy="580" r="2.5" fill="#22c55e"/>
+  <text x="1232" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">LMS-Web</text>
+  <text x="1232" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.50.10</text>
+
+  <rect x="1366" y="562" width="28" height="34" fill="#1e293b" stroke="#334155" stroke-width="1.6"/>
+  <circle cx="1374" cy="570" r="2.5" fill="#22c55e"/>
+  <circle cx="1374" cy="580" r="2.5" fill="#22c55e"/>
+  <text x="1380" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">DNS-Auth</text>
+  <text x="1380" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.50.11</text>
+
+  <rect x="1514" y="562" width="28" height="34" fill="#1e293b" stroke="#334155" stroke-width="1.6"/>
+  <circle cx="1522" cy="570" r="2.5" fill="#22c55e"/>
+  <circle cx="1522" cy="580" r="2.5" fill="#22c55e"/>
+  <text x="1528" y="610" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Admin-DB</text>
+  <text x="1528" y="625" font-size="11" fill="#475569" text-anchor="middle">10.20.50.12</text>
+
+  <!-- ZONE 4: Student Labs (VLAN 30) -->
+  <rect x="36" y="735" width="460" height="290" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="50" y="759" font-size="15.5" font-weight="700" fill="#0f172a">Student Labs  (VLAN 30)</text>
+  <text x="50" y="778" font-size="11.5" fill="#475569">10.20.30.0/24  |  GW: 10.20.30.1</text>
+  <rect x="354" y="745" width="130" height="22" rx="6" fill="#db2777"/>
+  <text x="419" y="760" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">ACL-LABS-IN</text>
+  <rect x="234" y="795" width="64" height="28" rx="5" fill="#db2777" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="248" y1="804" x2="284" y2="804" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="248" y1="814" x2="284" y2="814" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="266" y="839" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">ASW-Labs (Mgmt: 10.20.99.13)</text>
+  <line x1="266" y1="845" x2="118" y2="920" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="266" y1="845" x2="266" y2="920" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="266" y1="845" x2="414" y2="920" stroke="#64748b" stroke-width="1.6"/>
+
+  <rect x="101" y="924" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="118" y1="946" x2="118" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <line x1="108" y1="951" x2="128" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <text x="118" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Lab-PC1</text>
+  <text x="118" y="985" font-size="11" fill="#475569" text-anchor="middle">10.20.30.11 (DHCP)</text>
+
+  <rect x="249" y="924" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="266" y1="946" x2="266" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <line x1="256" y1="951" x2="276" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <text x="266" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Lab-PC2</text>
+  <text x="266" y="985" font-size="11" fill="#475569" text-anchor="middle">10.20.30.12 (DHCP)</text>
+
+  <rect x="397" y="924" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="414" y1="946" x2="414" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <line x1="404" y1="951" x2="424" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <text x="414" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Lab-PC3</text>
+  <text x="414" y="985" font-size="11" fill="#475569" text-anchor="middle">10.20.30.13 (DHCP)</text>
+
+  <!-- ZONE 5: Library (VLAN 40) -->
+  <rect x="590" y="735" width="460" height="290" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="604" y="759" font-size="15.5" font-weight="700" fill="#0f172a">Library  (VLAN 40)</text>
+  <text x="604" y="778" font-size="11.5" fill="#475569">10.20.40.0/24  |  GW: 10.20.40.1</text>
+  <rect x="908" y="745" width="130" height="22" rx="6" fill="#16a34a"/>
+  <text x="973" y="760" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">ACL-LIBRARY-IN</text>
+  <rect x="788" y="795" width="64" height="28" rx="5" fill="#16a34a" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="802" y1="804" x2="838" y2="804" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="802" y1="814" x2="838" y2="814" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="820" y="839" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">ASW-Library (Mgmt: 10.20.99.14)</text>
+  <line x1="820" y1="845" x2="672" y2="920" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="820" y1="845" x2="820" y2="920" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="820" y1="845" x2="968" y2="920" stroke="#64748b" stroke-width="1.6"/>
+
+  <rect x="655" y="924" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="672" y1="946" x2="672" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <line x1="662" y1="951" x2="682" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <text x="672" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Lib-Kiosk1</text>
+  <text x="672" y="985" font-size="11" fill="#475569" text-anchor="middle">10.20.40.11 (DHCP)</text>
+
+  <rect x="803" y="924" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="820" y1="946" x2="820" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <line x1="810" y1="951" x2="830" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <text x="820" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Lib-Kiosk2</text>
+  <text x="820" y="985" font-size="11" fill="#475569" text-anchor="middle">10.20.40.12 (DHCP)</text>
+
+  <rect x="950" y="932" width="36" height="16" fill="#0284c7" stroke="#334155" stroke-width="1.6"/>
+  <line x1="958" y1="932" x2="958" y2="922" stroke="#334155" stroke-width="1.6"/>
+  <line x1="978" y1="932" x2="978" y2="922" stroke="#334155" stroke-width="1.6"/>
+  <text x="968" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Lib-AP1</text>
+  <text x="968" y="985" font-size="11" fill="#475569" text-anchor="middle">WLAN -&gt; Tablet</text>
+
+  <!-- ZONE 6: Guest Wi-Fi (VLAN 60) -->
+  <rect x="1150" y="735" width="460" height="290" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1164" y="759" font-size="15.5" font-weight="700" fill="#0f172a">Guest Wi-Fi  (VLAN 60)</text>
+  <text x="1164" y="778" font-size="11.5" fill="#475569">10.20.60.0/24  |  GW: 10.20.60.1</text>
+  <rect x="1468" y="745" width="130" height="22" rx="6" fill="#dc2626"/>
+  <text x="1533" y="760" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">ACL-GUEST-IN</text>
+  <rect x="1348" y="795" width="64" height="28" rx="5" fill="#dc2626" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="1362" y1="804" x2="1398" y2="804" stroke="#ffffff" stroke-width="1.8"/>
+  <line x1="1362" y1="814" x2="1398" y2="814" stroke="#ffffff" stroke-width="1.8"/>
+  <text x="1380" y="839" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">ASW-Guest (Mgmt: 10.20.99.16)</text>
+
+  <line x1="1380" y1="845" x2="1380" y2="922" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="1362" y1="938" x2="1249" y2="938" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="1398" y1="938" x2="1511" y2="938" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <rect x="1215" y="924" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="1232" y1="946" x2="1232" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <line x1="1222" y1="951" x2="1242" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <text x="1232" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Guest-Phone1</text>
+  <text x="1232" y="985" font-size="11" fill="#475569" text-anchor="middle">10.20.60.11 (Wi-Fi)</text>
+
+  <rect x="1362" y="932" width="36" height="16" fill="#0284c7" stroke="#334155" stroke-width="1.6"/>
+  <line x1="1370" y1="932" x2="1370" y2="922" stroke="#334155" stroke-width="1.6"/>
+  <line x1="1390" y1="932" x2="1390" y2="922" stroke="#334155" stroke-width="1.6"/>
+  <text x="1380" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Guest-AP1</text>
+  <text x="1380" y="985" font-size="11" fill="#475569" text-anchor="middle">SSID: Campus-Guest</text>
+
+  <rect x="1511" y="924" width="34" height="22" fill="#dbeafe" stroke="#334155" stroke-width="1.6"/>
+  <line x1="1528" y1="946" x2="1528" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <line x1="1518" y1="951" x2="1538" y2="951" stroke="#334155" stroke-width="1.6"/>
+  <text x="1528" y="970" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Guest-Laptop1</text>
+  <text x="1528" y="985" font-size="11" fill="#475569" text-anchor="middle">10.20.60.12 (Wi-Fi)</text>
+</svg>
